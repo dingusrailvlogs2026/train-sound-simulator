@@ -10,15 +10,15 @@ JerkSetting:
   Accelerating:
     On:
       FrequencyChangeRate: 50
-      MaxControlFrequency: 60
+      MaxControlFrequency: 56
     Off:
       FrequencyChangeRate: 70
-      MaxControlFrequency: 60
+      MaxControlFrequency: 56
 MinimumFrequency:
   Accelerating: -1
   Braking: -1
 AcceleratePattern:
-  - ControlFrequencyFrom: 60
+  - ControlFrequencyFrom: 56
     RotateFrequencyFrom: -1
     RotateFrequencyBelow: -1
     EnableFreeRunOn: true
@@ -42,7 +42,7 @@ AcceleratePattern:
         Mode: Linear
         StartFrequency: 0
         StartAmplitude: 0
-        EndFrequency: 58
+        EndFrequency: 54
         EndAmplitude: 1
         CurveChangeRate: 0
         CutOffAmplitude: -1
@@ -53,7 +53,7 @@ AcceleratePattern:
         AmplitudeTable: []
       PowerOn:
         Mode: Linear
-        StartFrequency: 60
+        StartFrequency: 56
         StartAmplitude: 0
         EndFrequency: -1
         EndAmplitude: -1
@@ -149,7 +149,7 @@ AcceleratePattern:
           BaseWave: Triangle
         CarrierFrequencyTable:
           Table: []
-  - ControlFrequencyFrom: 48
+  - ControlFrequencyFrom: 46
     RotateFrequencyFrom: -1
     RotateFrequencyBelow: -1
     EnableFreeRunOn: true
@@ -182,9 +182,9 @@ AcceleratePattern:
     Amplitude:
       Default:
         Mode: Linear
-        StartFrequency: 48
+        StartFrequency: 46
         StartAmplitude: 0.75
-        EndFrequency: 60
+        EndFrequency: 56
         EndAmplitude: 1
         CurveChangeRate: 0
         CutOffAmplitude: -1
@@ -195,7 +195,7 @@ AcceleratePattern:
         AmplitudeTable: []
       PowerOn:
         Mode: Linear
-        StartFrequency: 48
+        StartFrequency: 46
         StartAmplitude: 0
         EndFrequency: -1
         EndAmplitude: -1
@@ -291,7 +291,7 @@ AcceleratePattern:
           BaseWave: Triangle
         CarrierFrequencyTable:
           Table: []
-  - ControlFrequencyFrom: 40
+  - ControlFrequencyFrom: 38
     RotateFrequencyFrom: -1
     RotateFrequencyBelow: -1
     EnableFreeRunOn: true
@@ -324,10 +324,10 @@ AcceleratePattern:
     Amplitude:
       Default:
         Mode: Linear
-        StartFrequency: 0
-        StartAmplitude: 0
-        EndFrequency: 65
-        EndAmplitude: 1.3
+        StartFrequency: 38
+        StartAmplitude: 0.95
+        EndFrequency: 46
+        EndAmplitude: 1.6
         CurveChangeRate: 0
         CutOffAmplitude: -1
         MaxAmplitude: -1
@@ -337,7 +337,7 @@ AcceleratePattern:
         AmplitudeTable: []
       PowerOn:
         Mode: Linear
-        StartFrequency: 40
+        StartFrequency: 38
         StartAmplitude: 0
         EndFrequency: -1
         EndAmplitude: -1
@@ -433,7 +433,7 @@ AcceleratePattern:
           BaseWave: Triangle
         CarrierFrequencyTable:
           Table: []
-  - ControlFrequencyFrom: 15
+  - ControlFrequencyFrom: 20
     RotateFrequencyFrom: -1
     RotateFrequencyBelow: -1
     EnableFreeRunOn: true
@@ -496,7 +496,7 @@ AcceleratePattern:
       RandomData:
         Range:
           Mode: Const
-          Constant: 0
+          Constant: 15
           MovingValue:
             Type: Proportional
             Start: 0
@@ -521,10 +521,10 @@ AcceleratePattern:
         Constant: -1
         MovingValue:
           Type: Proportional
-          Start: 15
-          StartValue: 700
-          End: 40
-          EndValue: 930
+          Start: 20
+          StartValue: 525
+          End: 38
+          EndValue: 730
           Degree: 2
           CurveRate: 0
         VibratoData:
@@ -627,7 +627,7 @@ AcceleratePattern:
       RandomData:
         Range:
           Mode: Const
-          Constant: 0
+          Constant: 15
           MovingValue:
             Type: Proportional
             Start: 0
@@ -649,7 +649,7 @@ AcceleratePattern:
             CurveRate: 0
       CarrierWaveData:
         Mode: Const
-        Constant: 700
+        Constant: 525
         MovingValue:
           Type: Proportional
           Start: -1
@@ -720,7 +720,7 @@ BrakingPattern:
         Mode: Linear
         StartFrequency: 0
         StartAmplitude: 0
-        EndFrequency: 68
+        EndFrequency: 66
         EndAmplitude: 1
         CurveChangeRate: 0
         CutOffAmplitude: -1
@@ -861,9 +861,9 @@ BrakingPattern:
       Default:
         Mode: Linear
         StartFrequency: 58
-        StartAmplitude: 0.7
+        StartAmplitude: 0.75
         EndFrequency: 68
-        EndAmplitude: 0.9
+        EndAmplitude: 1
         CurveChangeRate: 0
         CutOffAmplitude: -1
         MaxAmplitude: -1
@@ -1002,10 +1002,10 @@ BrakingPattern:
     Amplitude:
       Default:
         Mode: Linear
-        StartFrequency: 0
-        StartAmplitude: 0
-        EndFrequency: 73
-        EndAmplitude: 1.35
+        StartFrequency: 48
+        StartAmplitude: 0.95
+        EndFrequency: 58
+        EndAmplitude: 1.6
         CurveChangeRate: 0
         CutOffAmplitude: -1
         MaxAmplitude: -1
@@ -1111,7 +1111,269 @@ BrakingPattern:
           BaseWave: Triangle
         CarrierFrequencyTable:
           Table: []
-  - ControlFrequencyFrom: 20
+  - ControlFrequencyFrom: 24
+    RotateFrequencyFrom: -1
+    RotateFrequencyBelow: -1
+    EnableFreeRunOn: true
+    StuckFreeRunOn: false
+    EnableFreeRunOff: true
+    StuckFreeRunOff: false
+    EnableNormal: true
+    PulseMode:
+      PulseType: ASYNC
+      PulseCount: 1
+      Alternative: Default
+      DiscreteTime:
+        Enabled: false
+        Steps: 2
+        Mode: Middle
+      BaseWave: Sine
+      PulseHarmonics: []
+      PulseData: {}
+    Amplitude:
+      Default:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: 73
+        EndAmplitude: 1.4
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+      PowerOn:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: -1
+        EndAmplitude: -1
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+      PowerOff:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: -1
+        EndAmplitude: -1
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+    AsyncModulationData:
+      RandomData:
+        Range:
+          Mode: Const
+          Constant: 15
+          MovingValue:
+            Type: Proportional
+            Start: 0
+            StartValue: 0
+            End: 1
+            EndValue: 100
+            Degree: 2
+            CurveRate: 0
+        Interval:
+          Mode: Const
+          Constant: 0
+          MovingValue:
+            Type: Proportional
+            Start: 0
+            StartValue: 0
+            End: 1
+            EndValue: 100
+            Degree: 2
+            CurveRate: 0
+      CarrierWaveData:
+        Mode: Moving
+        Constant: -1
+        MovingValue:
+          Type: Proportional
+          Start: 24
+          StartValue: 525
+          End: 48
+          EndValue: 730
+          Degree: 2
+          CurveRate: 0
+        VibratoData:
+          Highest:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: -1
+              StartValue: -1
+              End: -1
+              EndValue: -1
+              Degree: 2
+              CurveRate: 0
+          Lowest:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: -1
+              StartValue: -1
+              End: -1
+              EndValue: -1
+              Degree: 2
+              CurveRate: 0
+          Interval:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: 0
+              StartValue: 0
+              End: 1
+              EndValue: 100
+              Degree: 2
+              CurveRate: 0
+          BaseWave: Triangle
+        CarrierFrequencyTable:
+          Table: []
+  - ControlFrequencyFrom: 8
+    RotateFrequencyFrom: -1
+    RotateFrequencyBelow: -1
+    EnableFreeRunOn: true
+    StuckFreeRunOn: false
+    EnableFreeRunOff: true
+    StuckFreeRunOff: false
+    EnableNormal: true
+    PulseMode:
+      PulseType: ASYNC
+      PulseCount: 1
+      Alternative: Default
+      DiscreteTime:
+        Enabled: false
+        Steps: 2
+        Mode: Middle
+      BaseWave: Sine
+      PulseHarmonics: []
+      PulseData: {}
+    Amplitude:
+      Default:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: 73
+        EndAmplitude: 1.4
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+      PowerOn:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: -1
+        EndAmplitude: -1
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+      PowerOff:
+        Mode: Linear
+        StartFrequency: 0
+        StartAmplitude: 0
+        EndFrequency: -1
+        EndAmplitude: -1
+        CurveChangeRate: 0
+        CutOffAmplitude: -1
+        MaxAmplitude: -1
+        DisableRangeLimit: false
+        Polynomial: 0
+        AmplitudeTableInterpolation: false
+        AmplitudeTable: []
+    AsyncModulationData:
+      RandomData:
+        Range:
+          Mode: Const
+          Constant: 15
+          MovingValue:
+            Type: Proportional
+            Start: 0
+            StartValue: 0
+            End: 1
+            EndValue: 100
+            Degree: 2
+            CurveRate: 0
+        Interval:
+          Mode: Const
+          Constant: 0
+          MovingValue:
+            Type: Proportional
+            Start: 0
+            StartValue: 0
+            End: 1
+            EndValue: 100
+            Degree: 2
+            CurveRate: 0
+      CarrierWaveData:
+        Mode: Const
+        Constant: 525
+        MovingValue:
+          Type: Proportional
+          Start: -1
+          StartValue: -1
+          End: -1
+          EndValue: -1
+          Degree: 2
+          CurveRate: 0
+        VibratoData:
+          Highest:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: -1
+              StartValue: -1
+              End: -1
+              EndValue: -1
+              Degree: 2
+              CurveRate: 0
+          Lowest:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: -1
+              StartValue: -1
+              End: -1
+              EndValue: -1
+              Degree: 2
+              CurveRate: 0
+          Interval:
+            Mode: Const
+            Constant: -1
+            MovingValue:
+              Type: Proportional
+              Start: 0
+              StartValue: 0
+              End: 1
+              EndValue: 100
+              Degree: 2
+              CurveRate: 0
+          BaseWave: Triangle
+        CarrierFrequencyTable:
+          Table: []
+  - ControlFrequencyFrom: 3
     RotateFrequencyFrom: -1
     RotateFrequencyBelow: -1
     EnableFreeRunOn: true
@@ -1199,10 +1461,10 @@ BrakingPattern:
         Constant: -1
         MovingValue:
           Type: Proportional
-          Start: 20
-          StartValue: 700
-          End: 48
-          EndValue: 930
+          Start: 3
+          StartValue: 200
+          End: 8
+          EndValue: 225
           Degree: 2
           CurveRate: 0
         VibratoData:
@@ -1327,7 +1589,7 @@ BrakingPattern:
             CurveRate: 0
       CarrierWaveData:
         Mode: Const
-        Constant: 700
+        Constant: 200
         MovingValue:
           Type: Proportional
           Start: -1
