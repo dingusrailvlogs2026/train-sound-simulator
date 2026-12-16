@@ -627,7 +627,7 @@ AcceleratePattern:
       RandomData:
         Range:
           Mode: Const
-          Constant: 15
+          Constant: 0
           MovingValue:
             Type: Proportional
             Start: 0
@@ -1174,7 +1174,7 @@ BrakingPattern:
       RandomData:
         Range:
           Mode: Const
-          Constant: 15
+          Constant: 0
           MovingValue:
             Type: Proportional
             Start: 0
