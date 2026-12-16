@@ -16,7 +16,7 @@ button,select{font:inherit;padding:6px 12px;border-radius:7px;border:2px solid v
 .right{display:grid;grid-template-rows:3fr 2fr;gap:25px;min-width:0}
 .wave{background:var(--topic);border:3px solid var(--border);border-radius:10px;position:relative;overflow:hidden;min-height:200px}
 #scope{position:absolute;inset:0;width:100%;height:100%}
-.topics{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.topics{display:grid;grid-template-columns:1fr;gap:12px}
 .rows{display:grid;grid-template-rows:1fr 1fr 1fr;gap:8px}
 .topic{display:grid;grid-template-columns:4fr 6fr 1fr;align-items:center;background:var(--topic);border:3px solid var(--border);border-radius:10px;min-height:56px}
 .topic .t{text-align:center;font-weight:bold;font-size:clamp(18px,2.6vw,32px);border-right:5px solid var(--border);margin:8px 0}
@@ -48,7 +48,6 @@ footer{margin-top:14px;color:#9a9e9a;font-size:12px}footer a{color:#90C6F0}
         <div class="topic"><div class="t">Frequency</div><div class="v" id="fbig">0.0</div><div class="u">Hz</div></div>
         <div class="topic"><div class="t">Voltage</div><div class="v" id="volt">0</div><div class="u">%</div></div>
       </div>
-      <div class="speed"><canvas id="speedo"></canvas></div>
     </div>
   </div>
 </div>
@@ -2515,25 +2514,6 @@ function silentStep(now){
 function fitCanvas(c){ const r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
   const w = Math.max(1, Math.round(r.width*dpr)), h = Math.max(1, Math.round(r.height*dpr));
   if (c.width !== w || c.height !== h){ c.width = w; c.height = h; } return dpr; }
-function drawSpeedo(kmh){
-  const c = $('speedo'), dpr = fitCanvas(c), g = c.getContext('2d'), W = c.width, H = c.height;
-  const r = Math.min(W/2, H/1.75)*0.82, cx = W/2, cy = H/2 + r*0.12, max = SPEEDO_MAX;
-  const ang = v => Math.PI*0.75 + (Math.max(0, Math.min(v, max))/max)*Math.PI*1.5;
-  g.clearRect(0,0,W,H); g.lineCap = 'round';
-  g.lineWidth = r*0.09; g.strokeStyle = '#4a4d4a'; g.beginPath(); g.arc(cx,cy,r,ang(0),ang(max)); g.stroke();
-  if (kmh > 0.3){ g.strokeStyle = '#1F85F2'; g.beginPath(); g.arc(cx,cy,r,ang(0),ang(kmh)); g.stroke(); }
-  g.lineCap = 'butt'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let v = 0; v <= max; v += 10){ const a = ang(v), major = v % 20 === 0;
-    g.strokeStyle = '#E5EBEA'; g.lineWidth = (major ? 2.5 : 1.2)*dpr; g.beginPath();
-    g.moveTo(cx + Math.cos(a)*(r*(major ? 0.80 : 0.86)), cy + Math.sin(a)*(r*(major ? 0.80 : 0.86)));
-    g.lineTo(cx + Math.cos(a)*r*0.93, cy + Math.sin(a)*r*0.93); g.stroke();
-    if (major){ g.fillStyle = '#b8bdb8'; g.font = `bold ${Math.round(r*0.12)}px "Segoe UI",system-ui`; g.fillText(v, cx + Math.cos(a)*r*0.66, cy + Math.sin(a)*r*0.66); } }
-  const a = ang(kmh); g.strokeStyle = '#DD290E'; g.lineWidth = 4*dpr; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(cx - Math.cos(a)*r*0.1, cy - Math.sin(a)*r*0.1); g.lineTo(cx + Math.cos(a)*r*0.86, cy + Math.sin(a)*r*0.86); g.stroke();
-  g.fillStyle = '#575b57'; g.beginPath(); g.arc(cx, cy, r*0.07, 0, M_2PI); g.fill();
-  g.fillStyle = '#E5EBEA'; g.font = `bold ${Math.round(r*0.3)}px "Segoe UI",system-ui`; g.fillText(Math.round(kmh), cx, cy + r*0.5);
-  g.font = `bold ${Math.round(r*0.12)}px "Segoe UI",system-ui`; g.fillStyle = '#9a9e9a'; g.fillText('km/h', cx, cy + r*0.78);
-}
 let voltPct = 0;
 function drawScope(){
   const c = $('scope'), dpr = fitCanvas(c), g = c.getContext('2d'), W = c.width, H = c.height;
@@ -2589,7 +2569,6 @@ function frame(now){
     $('fbig').textContent = D.st.none ? '---' : D.st.baseF.toFixed(1);
     $('pulse').textContent = pulseText();
     $('volt').textContent = D.st.none ? '---' : Math.round(voltPct);
-    drawSpeedo(bf*KMH_PER_HZ);
     if (!PWM.ready) $('stats').textContent = ' · Loading CHM/SHE tables…'; else if ($('stats').textContent.startsWith(' · Loading')) $('stats').textContent = '';
   } catch (err){ showError(err); }
   requestAnimationFrame(frame);
